@@ -1,4 +1,17 @@
-# Portfolio
+<div align="center">
+
+# Portafolio
+
+**Junior Miguel Lara Torres**
+
+**Software Developer | Automations** · Ingeniería en Computación · Universidad Simón Bolívar
+
+[![Portafolio](https://img.shields.io/badge/Portafolio-jmltundercode.github.io%2Fportfolio-61DAFB?logo=react&logoColor=white&style=for-the-badge)](https://jmltundercode.github.io/portfolio/)
+[![Carta](https://img.shields.io/badge/Carta-jmltundercode.github.io-957B2D?logo=googlechrome&logoColor=white&style=for-the-badge)](https://jmltundercode.github.io/)
+[![GitHub](https://img.shields.io/badge/GitHub-JMLTUnderCode-181717?logo=github&logoColor=white&style=for-the-badge)](https://github.com/JMLTUnderCode)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-jmltundercode-0A66C2?logo=linkedin&logoColor=white&style=for-the-badge)](https://www.linkedin.com/in/jmltundercode)
+
+</div>
 
 Este es mi portafolio profesional, desarrollado en **React** y modernizado a partir de una versión inicial en HTML/CSS puro. Aquí muestro mis proyectos, experiencia y formas de contacto, integrando animaciones, filtrado dinámico y una experiencia visual atractiva.
 
