@@ -87,10 +87,6 @@ Los comandos de la raíz trabajan solo sobre el portafolio. `agent-skills-instal
 
 Los tests E2E usan un worker para reducir carga local y levantan un preview en `http://localhost:4173/portfolio/`. Los reportes se generan en `playwright-report/` y los fallos en `test-results/`; ambos directorios, junto con `coverage/`, están ignorados por Git.
 
-## Finales de línea
-
-El repositorio fija LF para todo el texto con `.gitattributes` (`* text=auto eol=lf`) y `.editorconfig`. El índice y el working tree están normalizados a LF, así que el estado de Git no depende del sistema operativo ni de `core.autocrlf`: la regla `eol=lf` tiene prioridad sobre la conversión automática al hacer checkout, y los binarios (imágenes, modelos y tipografías) nunca se convierten. Si una herramienta externa guarda un archivo con CRLF, normalízalo antes de commitear; `git add --renormalize .` vuelve a aplicar la política al índice.
-
 ## Estructura del proyecto
 
 - `/src/pages` — Páginas principales (About, Resume, GitHub Metrics y Projects)
