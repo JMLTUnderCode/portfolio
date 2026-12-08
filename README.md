@@ -26,82 +26,27 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
 - **Enlaces sociales** que abren en nueva pestaña.
 - **Código modular y documentado** para fácil mantenimiento y escalabilidad.
 
-## Instalación y uso
+## Páginas
 
-1. Clona el repositorio:
+El portafolio se navega con `HashRouter` y conserva una barra lateral fija con el avatar 3D, el nombre, el título profesional y los accesos a redes y contacto.
 
-   ```sh
-   git clone https://github.com/JMLTUnderCode/portfolio.git
-   cd portfolio
-   ```
+- **Sobre mí** — presentación profesional en párrafos y el bloque «Lo que hago» con los servicios: desarrollo de software, desarrollo full stack, bases de datos, gestión en GitHub, desarrollo con agentes de IA y automatizaciones.
+- **Currículum** — formación académica, experiencia profesional y habilidades, organizadas en tres bloques con iconos y descripciones.
+- **Métricas de GitHub** — tarjetas de métricas del perfil que se abren en un visor modal para verlas en detalle, con carga diferida de las imágenes.
+- **Proyectos** — listado filtrable por categoría (todos, desarrollo web, cursos, desarrollo de juegos, automatización y herramientas). Cada tarjeta muestra imagen, descripción, estado, fecha de última actualización y, cuando aplica, enlaces al repositorio o a la demo.
 
-2. Instala las dependencias:
+Todo el contenido es bilingüe **ES/EN**: el botón de la barra de navegación cambia los textos de la interfaz y el contenido de los datos sin recargar la página.
 
-   ```sh
-   pnpm install
-   ```
+## Archivos relevantes
 
-3. Inicia el servidor de desarrollo:
-
-   ```sh
-   pnpm dev
-   ```
-
-4. Abre [http://localhost:5173/portfolio/](http://localhost:5173/portfolio/) en tu navegador.
-
-## Scripts
-
-Requiere Node.js 22.22.2 o superior (`jsdom@31` ya no admite Node 20), `pnpm@12.23.0` y Chromium de Playwright para E2E (`pnpm exec playwright install --with-deps chromium`).
-
-| Comando                  | Propósito                                                                                             |
-| ------------------------ | ----------------------------------------------------------------------------------------------------- |
-| `pnpm install`           | Instala las dependencias de la raíz según `pnpm-lock.yaml` (CI y `validate` usan `--frozen-lockfile`). |
-| `pnpm dev`               | Inicia el servidor de desarrollo de Vite.                                                             |
-| `pnpm build`             | Verifica TypeScript y genera el build de producción.                                                  |
-| `pnpm preview`           | Sirve localmente el build de producción.                                                              |
-| `pnpm run lint`          | Ejecuta solo el lint de Biome sobre `src` y `vite.config.ts` (atajo local; el CI usa `pnpm run check`). |
-| `pnpm run check`         | Valida formato y lint sin modificar archivos.                                                         |
-| `pnpm run check:fix`     | Aplica las correcciones automáticas de Biome.                                                         |
-| `pnpm run typecheck`     | Verifica TypeScript de la aplicación y de los tests E2E.                                              |
-| `pnpm run typecheck:e2e` | Verifica únicamente los tests E2E.                                                                    |
-| `pnpm run test`          | Ejecuta los tests unitarios y de integración con Vitest.                                              |
-| `pnpm run test:watch`    | Ejecuta Vitest en modo interactivo.                                                                   |
-| `pnpm run test:coverage` | Ejecuta los tests y genera el reporte de cobertura.                                                   |
-| `pnpm run test:e2e`      | Ejecuta Playwright con el preview automático.                                                         |
-| `pnpm run validate`      | Ejecuta el pipeline completo de validación por fases.                                                 |
-
-Los comandos de la raíz trabajan solo sobre el portafolio. `agent-skills-installer/` es un proyecto independiente, con su propio `package.json`, lockfile y configuración de Biome: se instala y se valida desde su propia carpeta y queda fuera de los scripts, runners, compiladores y workflows de este repositorio.
-
-## Validación
-
-`pnpm run validate` ejecuta las fases en orden y se detiene en el primer fallo. Cada fase anuncia el comando que la ejecuta mediante `Cmd:`. Cuando una fase pasa, la salida se filtra: solo se imprimen líneas con avisos, advertencias, errores, fallos o deprecaciones, así que no aparecen los casos aprobados. Si una fase falla, se imprime el detalle completo de esa fase.
-
-| Fase | Comando                                       | Propósito                                        |
-| ---- | --------------------------------------------- | ------------------------------------------------ |
-| 1    | `pnpm install --frozen-lockfile`              | Instalar dependencias con el lockfile congelado. |
-| 2    | `pnpm run check:fix` o `pnpm run check` en CI | Validar formato y lint con Biome.                |
-| 3    | `pnpm run typecheck`                          | Verificar TypeScript de la app y de E2E.         |
-| 4    | `pnpm run test:coverage`                      | Ejecutar tests unitarios con cobertura.          |
-| 5    | `pnpm run build`                              | Generar el build de producción.                  |
-| 6    | `pnpm run test:e2e`                           | Ejecutar la suite E2E con Playwright.            |
-
-Los tests E2E usan un worker para reducir carga local y levantan un preview en `http://localhost:4173/portfolio/`. Los reportes se generan en `playwright-report/` y los fallos en `test-results/`; ambos directorios, junto con `coverage/`, están ignorados por Git.
-
-## Estructura del proyecto
-
-- `/src/pages` — Páginas principales (About, Resume, GitHub Metrics y Projects)
-- `/src/components` — Componentes reutilizables (Header, Avatar3D, Navbar, etc.)
-- `/src/data` — Datos tipados de proyectos, habilidades, experiencia y métricas
-- `/src/styles` — Archivos CSS personalizados
-- `/src/test` — Configuración y mocks compartidos de Vitest
-- `/tests/e2e` — Suite E2E de Playwright y Page Objects
-- `/scripts/validate.mjs` — Pipeline centralizado de validación
-- `/.github/workflows` — Pipelines de despliegue y validación en PR
-- `/.gitattributes` y `/.editorconfig` — Política de finales de línea y formato del editor
-- `/public/assets` — Imágenes, modelos 3D, iconos y recursos estáticos
-- `/agent-skills-installer` — Proyecto independiente: instalador CLI de skills de agentes, con su propio ecosistema y comandos; fuera del build y de las validaciones del portafolio
+| Archivo                                    | Descripción                                                                                              |
+| ------------------------------------------ | -------------------------------------------------------------------------------------------------------- |
+| [`AGENTS.md`](AGENTS.md)                   | Comportamiento portable del agente: idioma, reglas de trabajo y prioridad de instrucciones.              |
+| [`CONTEXTO.md`](CONTEXTO.md)               | Hechos del repositorio: propósito, stack, estructura, comandos, CI y convenciones.                       |
+| [`DEVELOPER_GUIDE.md`](DEVELOPER_GUIDE.md) | Guía para desarrolladores: puesta en marcha, arquitectura, datos, scripts, validación, CI y despliegue.  |
+| [`LICENSE`](LICENSE)                       | Licencia MIT del proyecto, con el aviso de copyright del diseño original.                                |
 
 ## Créditos
 
-- Basado en el diseño original de [@codewithsadee](https://github.com/codewithsadee).
+- Basado en el diseño original de [@codewithsadee](https://github.com/codewithsadee), publicado bajo licencia MIT.
 - Mejorado y adaptado por Junior Miguel Lara Torres [@JMLTUnderCode](https://github.com/JMLTUnderCode).
