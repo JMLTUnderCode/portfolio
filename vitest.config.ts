@@ -8,7 +8,6 @@ export default defineConfig({
             '**/node_modules/**',
             '**/dist/**',
             '**/coverage/**',
-            '**/tools/**',
             '**/tests/e2e/**',
             '**/agent-skills-installer/**',
         ],
