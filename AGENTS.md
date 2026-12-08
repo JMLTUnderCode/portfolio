@@ -58,13 +58,3 @@ Usa `global` por defecto. `local` solo si el usuario lo decide.
 | Antigravity     | `~/.gemini/config/skills`      | `./.agents/skills`             |
 | General Agents  | `~/.agents/skills`             | `./.agents/skills`             |
 | Codebuff        | `~/.agents/skills`             | `./.agents/skills`             |
-
-## Instalación de skills
-
-```bash
-cd agent-skills-installer
-pnpm install
-pnpm run setup
-```
-
-El instalador soporta `global`, `local` o `both`. Recomendado: `global`. Documentación completa: `agent-skills-installer/SKILLS_INSTALLER.md`.
