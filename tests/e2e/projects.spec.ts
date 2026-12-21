@@ -9,7 +9,7 @@ test.describe('Projects Page', () => {
 
     test('carga el listado de proyectos', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards).toHaveCount(7);
+        await expect(projects.cards).toHaveCount(8);
         await expect(projects.card('Portfolio Web')).toBeVisible();
         await expect(projects.card('ITBS Corp Notifier')).toBeVisible();
         await expect(projects.card('Agent Skills Template')).toBeVisible();
@@ -20,7 +20,7 @@ test.describe('Projects Page', () => {
         const projects = new ProjectsPage(page);
         const images = projects.cards.locator('img');
 
-        await expect(images).toHaveCount(7);
+        await expect(images).toHaveCount(8);
         for (const image of await images.all()) {
             await expect
                 .poll(async () =>
@@ -50,8 +50,8 @@ test.describe('Projects Page', () => {
     test('filtra por Desarrollo web', async ({ page }) => {
         const projects = new ProjectsPage(page);
         await projects.filterBy('Web Development');
-        await expect(projects.categoryCards('desarrollo web')).toHaveCount(2);
-        await expect(projects.cards).toHaveCount(2);
+        await expect(projects.categoryCards('desarrollo web')).toHaveCount(3);
+        await expect(projects.cards).toHaveCount(3);
     });
 
     test('filtra por Desarrollo de juegos', async ({ page }) => {
@@ -76,12 +76,12 @@ test.describe('Projects Page', () => {
 
     test('muestra títulos y categorías', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards.locator('.project-title')).toHaveCount(7);
-        await expect(projects.cards.locator('.project-category')).toHaveCount(7);
+        await expect(projects.cards.locator('.project-title')).toHaveCount(8);
+        await expect(projects.cards.locator('.project-category')).toHaveCount(8);
     });
 
     test('mantiene el listado en móvil @mobile', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        await expect(projects.cards).toHaveCount(7);
+        await expect(projects.cards).toHaveCount(8);
     });
 });
