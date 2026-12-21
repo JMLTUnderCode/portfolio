@@ -59,9 +59,12 @@ describe('FilterProjects - filtrado por categoría', () => {
         );
         const projectItems = container.querySelectorAll('[data-filter-item]');
         expect(projectItems).toHaveLength(PROJECTS.length);
+        const webProjects = PROJECTS.filter(
+            (project) => project.category === CATEGORIES.WEB_DEVELOPMENT
+        );
         expect(
             container.querySelectorAll(`[data-category="${CATEGORIES.WEB_DEVELOPMENT}"]`)
-        ).toHaveLength(2);
+        ).toHaveLength(webProjects.length);
     });
 
     it('debe filtrar proyectos al elegir una categoría en el selector', async () => {
@@ -86,7 +89,10 @@ describe('FilterProjects - filtrado por categoría', () => {
         expect(container.querySelector('[data-selecct-value]')).toHaveTextContent('Desarrollo Web');
         expect(container.querySelector('.select-list')).toBeNull();
         expect(select).not.toHaveClass('active');
-        expect(container.querySelectorAll('[data-filter-item]')).toHaveLength(2);
+        const webProjects = PROJECTS.filter(
+            (project) => project.category === CATEGORIES.WEB_DEVELOPMENT
+        );
+        expect(container.querySelectorAll('[data-filter-item]')).toHaveLength(webProjects.length);
         expect(
             within(screen.getByTestId('filter-list')).getByRole('button', {
                 name: 'Desarrollo Web',
