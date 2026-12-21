@@ -35,7 +35,7 @@ test.describe('Projects Page', () => {
 
     test('el hover muestra el icono', async ({ page }) => {
         const projects = new ProjectsPage(page);
-        const card = projects.card('ITBS Corp Notifier');
+        const card = projects.cards.first();
         await card.locator('.project-link').hover();
         await expect.poll(() => projects.getFirstIconOpacity()).toBeGreaterThan(0.95);
     });

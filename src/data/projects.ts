@@ -4,6 +4,21 @@ import type { Project } from '../types.d';
 /** Proyectos del portafolio con contenido bilingüe. */
 export const PROJECTS: Project[] = [
     {
+        title: 'Dashboard Ejecutivo para Institución Nacional',
+        titleEn: 'Executive Dashboard for National Institution',
+        category: CATEGORIES.WEB_DEVELOPMENT,
+        img: `${BASE_URL}assets/images/projects/project-executive-dashboard.png`,
+        alt: 'dashboard ejecutivo institucional',
+        altEn: 'institutional executive dashboard',
+        description:
+            'Aplicación web interna que centraliza la carga, validación, visualización y análisis de rendiciones mensuales de ingresos. Construida con Google Apps Script, HTML5, Tailwind CSS, Chart.js y SheetJS, ofrece indicadores, ocho gráficos, matriz de calor, historial en Google Drive y un informe ejecutivo descargable en Word con apoyo de IA. Cuenta con 185 pruebas unitarias con Vitest, 72 pruebas E2E con Playwright y validación automática en cinco fases. Proyecto profesional con repositorio privado y acceso restringido por lista blanca de correos.',
+        descriptionEn:
+            'Internal web app that centralizes upload, validation, visualization and analysis of monthly revenue statements. Built with Google Apps Script, HTML5, Tailwind CSS, Chart.js and SheetJS, it provides KPIs, eight charts, a heat map, Google Drive history and a downloadable executive Word report with AI support. It has 185 unit tests with Vitest, 72 E2E tests with Playwright and automatic validation in five phases. Professional project with a private repository and whitelist-restricted access.',
+        state: 'Mantenido',
+        stateEn: 'Maintained',
+        last_update: '2026-12-19',
+    },
+    {
         title: 'ITBS Corp Notifier',
         titleEn: 'ITBS Corp Notifier',
         category: CATEGORIES.AUTOMATION,
@@ -116,20 +131,5 @@ export const PROJECTS: Project[] = [
         state: 'En desarrollo',
         stateEn: 'In development',
         last_update: '2025-12-09',
-    },
-    {
-        title: 'Dashboard Ejecutivo para Institución Nacional',
-        titleEn: 'Executive Dashboard for National Institution',
-        category: CATEGORIES.WEB_DEVELOPMENT,
-        img: `${BASE_URL}assets/images/projects/project-executive-dashboard.png`,
-        alt: 'dashboard ejecutivo institucional',
-        altEn: 'institutional executive dashboard',
-        description:
-            'Aplicación web interna que centraliza la carga, validación, visualización y análisis de rendiciones mensuales de ingresos. Construida con Google Apps Script, HTML5, Tailwind CSS, Chart.js y SheetJS, ofrece indicadores, ocho gráficos, matriz de calor, historial en Google Drive y un informe ejecutivo descargable en Word con apoyo de IA. Cuenta con 185 pruebas unitarias con Vitest, 72 pruebas E2E con Playwright y validación automática en cinco fases. Proyecto profesional con repositorio privado y acceso restringido por lista blanca de correos.',
-        descriptionEn:
-            'Internal web app that centralizes upload, validation, visualization and analysis of monthly revenue statements. Built with Google Apps Script, HTML5, Tailwind CSS, Chart.js and SheetJS, it provides KPIs, eight charts, a heat map, Google Drive history and a downloadable executive Word report with AI support. It has 185 unit tests with Vitest, 72 E2E tests with Playwright and automatic validation in five phases. Professional project with a private repository and whitelist-restricted access.',
-        state: 'Mantenido',
-        stateEn: 'Maintained',
-        last_update: '2026-12-19',
     },
 ];
