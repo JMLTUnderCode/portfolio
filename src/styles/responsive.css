@@ -17,6 +17,18 @@
 */
 @media (max-width: 450px) {
 
+  .project-modal {
+    padding: 26px 20px 22px;
+  }
+
+  .project-modal-title {
+    font-size: 21px;
+  }
+
+  .project-modal-meta {
+    grid-template-columns: 1fr;
+  }
+
   .info-content {
     width: 100%;
     justify-content: center;
