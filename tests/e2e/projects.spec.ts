@@ -154,4 +154,34 @@ test.describe('Projects Page', () => {
         const projects = new ProjectsPage(page);
         await expect(projects.cards).toHaveCount(8);
     });
+
+    test('mantiene la modal dentro del viewport y con desplazamiento interno en móvil @mobile', async ({
+        page,
+    }) => {
+        const projects = new ProjectsPage(page);
+        await projects.openProject('ITBS Corp Notifier');
+        await expect(projects.modalTitle).toBeInViewport();
+
+        const metrics = await projects.modal.evaluate((element) => {
+            const rect = element.getBoundingClientRect();
+            const content = element.querySelector('.project-modal-content');
+            if (!content) throw new Error('No se encontró el contenido de la modal');
+            return {
+                top: rect.top,
+                bottom: rect.bottom,
+                viewportHeight: window.innerHeight,
+                contentClientHeight: content.clientHeight,
+                contentScrollHeight: content.scrollHeight,
+            };
+        });
+        expect(metrics.top).toBeGreaterThanOrEqual(0);
+        expect(metrics.bottom).toBeLessThanOrEqual(metrics.viewportHeight);
+        expect(metrics.contentScrollHeight).toBeGreaterThan(metrics.contentClientHeight);
+
+        await projects.modal.locator('.project-modal-content').evaluate((element) => {
+            element.scrollTop = element.scrollHeight;
+        });
+        await expect(projects.modal.locator('.project-modal-meta-value').last()).toBeInViewport();
+        await expect(projects.modal.getByRole('button', { name: 'Close' })).toBeInViewport();
+    });
 });
