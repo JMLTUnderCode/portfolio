@@ -9,6 +9,8 @@ export class ProjectsPage extends AppPage {
     readonly overlay: Locator;
     readonly modal: Locator;
     readonly modalTitle: Locator;
+    readonly modalCategoryChips: Locator;
+    readonly modalStackBadges: Locator;
 
     constructor(page: Page) {
         super(page);
@@ -16,6 +18,8 @@ export class ProjectsPage extends AppPage {
         this.overlay = page.locator('.metric-modal-overlay');
         this.modal = page.locator('.project-modal');
         this.modalTitle = page.locator('.project-modal-title');
+        this.modalCategoryChips = this.modal.locator('.project-modal-category');
+        this.modalStackBadges = this.modal.locator('.project-stack-badge');
     }
 
     async goto() {
@@ -30,7 +34,7 @@ export class ProjectsPage extends AppPage {
 
     categoryCards(category: string) {
         return this.page.locator(
-            `[data-page="projects"] [data-filter-item][data-category="${category}"]`
+            `[data-page="projects"] [data-filter-item][data-categories~="${category}"]`
         );
     }
 

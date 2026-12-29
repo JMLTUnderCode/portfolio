@@ -1,39 +1,39 @@
 import React from 'react';
 import { IoChevronDown } from 'react-icons/io5';
 import { ProjectsList } from '../components/ProjectsList';
-import { CATEGORIES } from '../constants';
+import { CATEGORIES, type Category, getCategoryLabel } from '../constants';
+import { PROJECTS } from '../data/projects';
 import { useLanguage } from '../i18n';
 
-const CATEGORY_LABELS: Record<string, { en: string; es: string }> = {
-    todos: { en: 'All', es: 'Todos' },
-    'desarrollo web': { en: 'Web Development', es: 'Desarrollo Web' },
-    cursos: { en: 'Courses', es: 'Cursos' },
-    'desarrollo de juegos': { en: 'Game Development', es: 'Desarrollo de Juegos' },
-    automatización: { en: 'Automation', es: 'Automatización' },
-    herramientas: { en: 'Tooling', es: 'Herramientas' },
-};
+/** Conteo de proyectos por categoría; «Todos» cuenta proyectos únicos. */
+const PROJECT_COUNTS = Object.fromEntries(
+    Object.values(CATEGORIES).map((category) => [
+        category,
+        category === CATEGORIES.ALL
+            ? PROJECTS.length
+            : PROJECTS.filter((project) => project.categories.includes(category)).length,
+    ])
+) as Record<Category, number>;
 
 /** Filtros de proyectos para escritorio y móvil. */
 export function FilterProjects() {
     const { lang } = useLanguage();
-    const [selectedCategory, setSelectedCategory] = React.useState(CATEGORIES.ALL);
-    const [ShowFilters, setShowFilters] = React.useState(false);
+    const [selectedCategory, setSelectedCategory] = React.useState<Category>(CATEGORIES.ALL);
+    const [showFilters, setShowFilters] = React.useState(false);
 
-    const labelFor = (cat: string) => CATEGORY_LABELS[cat]?.[lang] ?? cat;
-
-    const handleSelectionFilter = (category: string) => {
+    const handleSelectionFilter = (category: Category) => {
         setSelectedCategory(category);
         setShowFilters(false);
     };
 
     const handleOpenFilters = () => {
-        setShowFilters(!ShowFilters);
+        setShowFilters((isOpen) => !isOpen);
     };
 
     return (
         <>
             <ul className="filter-list" data-testid="filter-list">
-                {Object.values(CATEGORIES).map((cat: string) => (
+                {Object.values(CATEGORIES).map((cat) => (
                     <li className="filter-item" key={cat}>
                         <button
                             type="button"
@@ -41,7 +41,10 @@ export function FilterProjects() {
                             onClick={() => setSelectedCategory(cat)}
                             data-filter-btn
                         >
-                            {labelFor(cat)}
+                            <span>{getCategoryLabel(cat, lang)}</span>
+                            <span className="filter-count" aria-hidden="true">
+                                {PROJECT_COUNTS[cat]}
+                            </span>
                         </button>
                     </li>
                 ))}
@@ -50,27 +53,33 @@ export function FilterProjects() {
             <div className="filter-select-box">
                 <button
                     type="button"
-                    className={`filter-select ${ShowFilters ? 'active' : ''}`}
+                    className={`filter-select ${showFilters ? 'active' : ''}`}
                     data-select
+                    aria-expanded={showFilters}
                     onClick={handleOpenFilters}
                 >
                     <div className="select-value" data-selecct-value>
-                        {labelFor(selectedCategory)}
+                        {getCategoryLabel(selectedCategory, lang)}
+                        <span className="filter-count">({PROJECT_COUNTS[selectedCategory]})</span>
                     </div>
                     <div className="select-icon">
                         <IoChevronDown />
                     </div>
                 </button>
-                {ShowFilters && (
+                {showFilters && (
                     <ul className="select-list">
                         {Object.values(CATEGORIES).map((cat) => (
                             <li className="select-item" key={cat}>
                                 <button
                                     data-select-item
                                     type="button"
+                                    className={selectedCategory === cat ? 'active' : ''}
                                     onClick={() => handleSelectionFilter(cat)}
                                 >
-                                    {labelFor(cat)}
+                                    <span>{getCategoryLabel(cat, lang)}</span>
+                                    <span className="filter-count" aria-hidden="true">
+                                        {PROJECT_COUNTS[cat]}
+                                    </span>
                                 </button>
                             </li>
                         ))}

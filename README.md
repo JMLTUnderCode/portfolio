@@ -19,7 +19,8 @@ Este es mi portafolio profesional, desarrollado en **React** y modernizado a par
 
 - **Desarrollado con React** para una experiencia interactiva y moderna.
 - **Animación 3D de avatar** usando modelos GLB y React Three Fiber.
-- **Filtrado de proyectos** en el portafolio de manera dinámica y responsiva.
+- **Filtrado de proyectos** dinámico y responsivo, con categorías múltiples, categoría de Inteligencia Artificial y conteo de proyectos por categoría.
+- **Modal de proyecto** con las categorías, la descripción ampliada, el stack tecnológico como badges, el estado, la fecha de última actualización y los enlaces cuando existen.
 - **Estilos personalizados** y efectos visuales (como fondo neón animado).
 - **Integración de iconos** con [react-icons](https://react-icons.github.io/react-icons/).
 - **Responsive design** para dispositivos móviles y escritorio.
@@ -33,7 +34,7 @@ El portafolio se navega con `HashRouter` y conserva una barra lateral fija con e
 - **Sobre mí** — presentación profesional en párrafos y el bloque «Lo que hago» con los servicios: desarrollo de software, desarrollo full stack, bases de datos, gestión en GitHub, desarrollo con agentes de IA y automatizaciones.
 - **Currículum** — formación académica, experiencia profesional y habilidades, organizadas en tres bloques con iconos y descripciones.
 - **Métricas de GitHub** — tarjetas de métricas del perfil que se abren en un visor modal para verlas en detalle, con carga diferida de las imágenes.
-- **Proyectos** — listado filtrable por categoría (todos, desarrollo web, cursos, desarrollo de juegos, automatización y herramientas). Cada tarjeta muestra imagen, descripción, estado, fecha de última actualización y, cuando aplica, enlaces al repositorio o a la demo.
+- **Proyectos** — listado filtrable por categoría (todos, automatización, desarrollo web, inteligencia artificial, cursos, herramientas y desarrollo de juegos), con el conteo de proyectos en cada categoría. Cada tarjeta muestra imagen, título y la categoría principal; al abrirla, la modal muestra todas las categorías, la descripción, el stack tecnológico como badges, el estado, la fecha de última actualización y, cuando aplica, enlaces al repositorio o a la demo.
 
 Todo el contenido es bilingüe **ES/EN**: el botón de la barra de navegación cambia los textos de la interfaz y el contenido de los datos sin recargar la página.
 

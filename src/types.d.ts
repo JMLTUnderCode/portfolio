@@ -1,3 +1,5 @@
+import type { Category } from './constants';
+
 /** Formación académica mostrada en la página de currículum. */
 export interface Education {
     name: string;
@@ -51,7 +53,10 @@ export interface Metric {
 export interface Project {
     title: string;
     titleEn?: string;
-    category: string;
+    /** Categorías del proyecto; la primera es la principal y se muestra en la tarjeta. */
+    categories: Category[];
+    /** Tecnologías del proyecto mostradas como badges en la modal. */
+    stack: string[];
     img: string;
     alt: string;
     altEn?: string;
