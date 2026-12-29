@@ -1,28 +1,21 @@
 import { useState } from 'react';
 import { IoEyeOutline } from 'react-icons/io5';
-import { CATEGORIES } from '../constants';
+import { CATEGORIES, type Category, getCategoryLabel } from '../constants';
 import { PROJECTS } from '../data/projects';
 import { useLanguage } from '../i18n';
 import type { Project } from '../types.d';
 import { ProjectModal } from './ProjectModal';
 
-const CATEGORY_LABELS: Record<string, { en: string; es: string }> = {
-    todos: { en: 'All', es: 'Todos' },
-    'desarrollo web': { en: 'Web Development', es: 'Desarrollo Web' },
-    cursos: { en: 'Courses', es: 'Courses' },
-    'desarrollo de juegos': { en: 'Game Development', es: 'Desarrollo de Juegos' },
-    automatización: { en: 'Automation', es: 'Automatización' },
-    herramientas: { en: 'Tooling', es: 'Herramientas' },
-};
-
 /** Lista filtrada de proyectos y su modal de detalle. */
-export function ProjectsList({ category }: { category: string }) {
+export function ProjectsList({ category }: { category: Category }) {
     const { lang } = useLanguage();
     const [selectedProject, setSelectedProject] = useState<Project | null>(null);
     const [isClosing, setIsClosing] = useState(false);
 
     const filteredProjects =
-        category === CATEGORIES.ALL ? PROJECTS : PROJECTS.filter((p) => p.category === category);
+        category === CATEGORIES.ALL
+            ? PROJECTS
+            : PROJECTS.filter((project) => project.categories.includes(category));
 
     const handleOpenModal = (project: Project) => {
         setSelectedProject(project);
@@ -43,10 +36,11 @@ export function ProjectsList({ category }: { category: string }) {
         <>
             <ul className="project-list">
                 {filteredProjects.map((project) => (
+                    // Los slugs de todas las categorías se exponen para los filtros y las pruebas E2E.
                     <li
                         className="project-item active"
                         data-filter-item
-                        data-category={project.category}
+                        data-categories={project.categories.join(' ')}
                         key={project.title}
                     >
                         <div
@@ -73,7 +67,7 @@ export function ProjectsList({ category }: { category: string }) {
                                 {lang === 'en' ? (project.titleEn ?? project.title) : project.title}
                             </h3>
                             <p className="project-category">
-                                {CATEGORY_LABELS[project.category]?.[lang] ?? project.category}
+                                {getCategoryLabel(project.categories[0], lang)}
                             </p>
                         </div>
                     </li>
